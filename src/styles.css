@@ -1,22 +1,22 @@
 :root {
-  --bg-canvas: #090a0f;
-  --bg-elevated: #0e1017;
-  --bg-surface: #121318;
-  --bg-surface-high: #161926;
+  --bg-canvas: #170c20;
+  --bg-elevated: #1f1129;
+  --bg-surface: #25142f;
+  --bg-surface-high: #2d1839;
 
-  --text-primary: #ffffff;
-  --text-surface: #e3e1e9;
-  --text-secondary: #a8b0cd;
-  --text-muted: #929bb8;
+  --text-primary: #fff6f0;
+  --text-surface: #f5e1e8;
+  --text-secondary: #d2adc8;
+  --text-muted: #ab8bb3;
 
-  --accent-primary: #8a5cff;
-  --accent-primary-soft: #cfbdff;
-  --accent-secondary: #4d38f5;
-  --accent-tertiary: #4ee0ff;
+  --accent-primary: #ff6fa8;
+  --accent-primary-soft: #ffc4d8;
+  --accent-secondary: #ffa27a;
+  --accent-tertiary: #c3a6ff;
 
   --border-hairline: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.16);
-  --border-glow: rgba(138, 92, 255, 0.45);
+  --border-glow: rgba(255, 111, 168, 0.45);
 
   --font-display: 'Syne', sans-serif;
   --font-body: 'DM Sans', sans-serif;
@@ -79,8 +79,8 @@ body {
   z-index: 0;
   background: radial-gradient(
     560px circle at var(--cursor-x) var(--cursor-y),
-    rgba(138, 92, 255, 0.11),
-    rgba(77, 56, 245, 0.04) 45%,
+    rgba(255, 111, 168, 0.11),
+    rgba(255, 162, 122, 0.04) 45%,
     transparent 75%
   );
 }
@@ -100,7 +100,7 @@ body {
   top: 0;
   z-index: 100;
   background: var(--accent-primary);
-  color: #090a0f;
+  color: #170c20;
   padding: 0.75rem 1.25rem;
   font-weight: 700;
   text-decoration: none;
@@ -132,7 +132,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(9, 10, 15, 0.78);
+  background: rgba(23, 12, 32, 0.78);
   backdrop-filter: blur(20px) saturate(160%);
   border-bottom: 1px solid var(--border-hairline);
 }
@@ -233,13 +233,13 @@ body {
 
 .btn-primary {
   background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-  color: var(--text-primary);
-  border-color: rgba(207, 189, 255, 0.35);
+  color: var(--bg-canvas);
+  border-color: rgba(255, 196, 216, 0.35);
 }
 
 .btn-primary:hover {
   filter: brightness(1.08);
-  border-color: rgba(207, 189, 255, 0.65);
+  border-color: rgba(255, 196, 216, 0.65);
 }
 
 .btn-secondary {
@@ -249,8 +249,8 @@ body {
 }
 
 .btn-secondary:hover {
-  background: rgba(78, 224, 255, 0.1);
-  border-color: rgba(78, 224, 255, 0.45);
+  background: rgba(195, 166, 255, 0.1);
+  border-color: rgba(195, 166, 255, 0.45);
   color: var(--text-primary);
 }
 
@@ -405,7 +405,7 @@ body {
 
 .stage-mode-btn.is-active {
   background: var(--accent-primary);
-  color: #090a0f;
+  color: #170c20;
   font-weight: 700;
 }
 
@@ -434,7 +434,7 @@ body {
   flex: 1;
   min-height: 220px;
   border-radius: var(--radius-md);
-  background: #090a0f;
+  background: #170c20;
   border: 1px solid var(--border-hairline);
   overflow: hidden;
 }
@@ -526,7 +526,7 @@ body {
 .metric-detail {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: var(--text-muted);
+  color: var(--text-surface);
   margin: 0;
 }
 
@@ -644,7 +644,7 @@ body {
 .filter-btn.is-active {
   background: var(--bg-surface-high);
   color: var(--text-primary);
-  box-shadow: inset 0 0 0 1px rgba(138, 92, 255, 0.45);
+  box-shadow: inset 0 0 0 1px rgba(255, 111, 168, 0.45);
 }
 
 .projects-status-line {
@@ -690,12 +690,12 @@ body {
   transform: translateY(-4px);
   box-shadow:
     0 14px 32px -12px rgba(0, 0, 0, 0.75),
-    0 0 24px -8px rgba(138, 92, 255, 0.22);
+    0 0 24px -8px rgba(255, 111, 168, 0.22);
 }
 
 .project-visual {
   border-radius: var(--radius-md);
-  background: #090a0f;
+  background: #170c20;
   border: 1px solid var(--border-hairline);
   overflow: hidden;
   aspect-ratio: 16 / 10;
@@ -782,7 +782,7 @@ body {
   line-height: 1.2;
   color: var(--accent-primary-soft);
   background: var(--bg-surface-high);
-  border: 1px solid rgba(207, 189, 255, 0.18);
+  border: 1px solid rgba(255, 196, 216, 0.18);
   border-radius: var(--radius-sm);
   padding: 0.35rem 0.65rem;
   white-space: nowrap;
@@ -906,7 +906,7 @@ body {
   transform: translateY(-4px);
   box-shadow:
     0 12px 28px -12px rgba(0, 0, 0, 0.7),
-    0 0 20px -8px rgba(138, 92, 255, 0.2);
+    0 0 20px -8px rgba(255, 111, 168, 0.2);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1046,7 +1046,7 @@ body {
   max-height: calc(100vh - 3rem);
   background: var(--bg-elevated);
   color: var(--text-surface);
-  border: 1px solid rgba(78, 224, 255, 0.3);
+  border: 1px solid rgba(195, 166, 255, 0.3);
   border-radius: var(--radius-lg);
   padding: 0;
   overflow: auto;
@@ -1054,7 +1054,7 @@ body {
 }
 
 .case-dialog::backdrop {
-  background: rgba(9, 10, 15, 0.86);
+  background: rgba(23, 12, 32, 0.86);
   backdrop-filter: blur(18px);
 }
 
@@ -1200,3 +1200,64 @@ body {
   min-width: 0;
 }
 
+
+/* ===== SUNSET BACKDROP ===== */
+.sunset-sky {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(to bottom, #1d1538 0%, #3b2057 32%, #5c285c 60%, #7c3660 80%, #a34f56 100%);
+}
+
+/* Blurred sun and cloud bands near the horizon */
+.sunset-sky::before {
+  content: '';
+  position: absolute;
+  inset: -60px;
+  background:
+    radial-gradient(circle at 50% 96%, rgba(255, 205, 150, 0.55), rgba(255, 162, 122, 0.2) 14%, transparent 32%),
+    radial-gradient(ellipse 45% 5% at 22% 78%, rgba(255, 162, 122, 0.45), transparent 70%),
+    radial-gradient(ellipse 55% 4% at 76% 86%, rgba(255, 196, 216, 0.4), transparent 70%),
+    radial-gradient(ellipse 60% 9% at 62% 63%, rgba(255, 111, 168, 0.3), transparent 70%);
+  filter: blur(24px);
+}
+
+.palm {
+  position: absolute;
+  bottom: -2vh;
+  aspect-ratio: 2 / 3;
+  background: no-repeat bottom / contain;
+  filter: blur(1.5px);
+  opacity: 0.85;
+}
+
+.palm-left {
+  left: -13vw;
+  height: 88vh;
+  background-image: url('./palm-short.svg');
+}
+
+.palm-right {
+  right: -14vw;
+  height: 108vh;
+  background-image: url('./palm-tall.svg');
+  transform: scaleX(-1);
+}
+
+@media (max-width: 1024px) {
+  .palm {
+    opacity: 0.45;
+  }
+
+  .palm-left {
+    left: -30vw;
+    height: 60vh;
+  }
+
+  .palm-right {
+    right: -32vw;
+    height: 75vh;
+  }
+}

@@ -16,30 +16,30 @@ function renderProjectSvg(project) {
       <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="IronTrack SwiftUI and SwiftData architecture diagram">
         <defs>
           <linearGradient id="g-iron" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#8A5CFF" stop-opacity="0.35"/>
-            <stop offset="100%" stop-color="#4D38F5" stop-opacity="0.06"/>
+            <stop offset="0%" stop-color="#ff6fa8" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#ffa27a" stop-opacity="0.06"/>
           </linearGradient>
         </defs>
-        <rect width="640" height="400" fill="#090A0F"/>
-        <rect x="36" y="42" width="232" height="316" rx="22" fill="#0E1017" stroke="rgba(207,189,255,0.28)"/>
-        <rect x="58" y="72" width="110" height="10" rx="5" fill="#CFBDFF"/>
-        <rect x="58" y="96" width="188" height="58" rx="12" fill="url(#g-iron)" stroke="rgba(138,92,255,0.35)"/>
-        <text x="72" y="120" fill="#FFFFFF" font-family="Space Mono, monospace" font-size="11.5">Bench Press · Prev</text>
-        <text x="72" y="141" fill="#4EE0FF" font-family="Space Mono, monospace" font-size="13" font-weight="700">92.5 kg × 6 reps</text>
-        <rect x="58" y="170" width="188" height="46" rx="10" fill="#161926"/>
-        <rect x="58" y="228" width="188" height="46" rx="10" fill="#161926"/>
-        <rect x="58" y="286" width="188" height="44" rx="22" fill="#8A5CFF"/>
-        <text x="152" y="313" text-anchor="middle" fill="#FFFFFF" font-family="DM Sans, sans-serif" font-size="14" font-weight="700">Log Active Set</text>
+        <rect width="640" height="400" fill="#170c20"/>
+        <rect x="36" y="42" width="232" height="316" rx="22" fill="#1f1129" stroke="rgba(255, 196, 216,0.28)"/>
+        <rect x="58" y="72" width="110" height="10" rx="5" fill="#ffc4d8"/>
+        <rect x="58" y="96" width="188" height="58" rx="12" fill="url(#g-iron)" stroke="rgba(255, 111, 168,0.35)"/>
+        <text x="72" y="120" fill="#fff6f0" font-family="Space Mono, monospace" font-size="11.5">Bench Press · Prev</text>
+        <text x="72" y="141" fill="#c3a6ff" font-family="Space Mono, monospace" font-size="13" font-weight="700">92.5 kg × 6 reps</text>
+        <rect x="58" y="170" width="188" height="46" rx="10" fill="#2d1839"/>
+        <rect x="58" y="228" width="188" height="46" rx="10" fill="#2d1839"/>
+        <rect x="58" y="286" width="188" height="44" rx="22" fill="#ff6fa8"/>
+        <text x="152" y="313" text-anchor="middle" fill="#170c20" font-family="DM Sans, sans-serif" font-size="14" font-weight="700">Log Active Set</text>
         <path d="M294 117 H594 M294 201 H594 M294 285 H594" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 6"/>
-        <rect x="304" y="84" width="292" height="66" rx="12" fill="#0E1017" stroke="rgba(255,255,255,0.12)"/>
-        <text x="324" y="110" fill="#A8B0CD" font-family="Space Mono, monospace" font-size="11.5">SwiftUI View Layer</text>
-        <text x="324" y="134" fill="#FFFFFF" font-family="Syne, sans-serif" font-size="15.5" font-weight="700">Zero-Latency Set Input</text>
-        <rect x="304" y="168" width="292" height="66" rx="12" fill="#0E1017" stroke="rgba(138,92,255,0.35)"/>
-        <text x="324" y="194" fill="#CFBDFF" font-family="Space Mono, monospace" font-size="11.5">MVVM ViewModel</text>
-        <text x="324" y="218" fill="#FFFFFF" font-family="Syne, sans-serif" font-size="15.5" font-weight="700">Previous Max Resolver</text>
-        <rect x="304" y="252" width="292" height="66" rx="12" fill="#0E1017" stroke="rgba(78,224,255,0.35)"/>
-        <text x="324" y="278" fill="#4EE0FF" font-family="Space Mono, monospace" font-size="11.5">SwiftData Store</text>
-        <text x="324" y="302" fill="#FFFFFF" font-family="Syne, sans-serif" font-size="15.5" font-weight="700">Local-First Persistence</text>
+        <rect x="304" y="84" width="292" height="66" rx="12" fill="#1f1129" stroke="rgba(255,255,255,0.12)"/>
+        <text x="324" y="110" fill="#d2adc8" font-family="Space Mono, monospace" font-size="11.5">SwiftUI View Layer</text>
+        <text x="324" y="134" fill="#fff6f0" font-family="Syne, sans-serif" font-size="15.5" font-weight="700">Zero-Latency Set Input</text>
+        <rect x="304" y="168" width="292" height="66" rx="12" fill="#1f1129" stroke="rgba(255, 111, 168,0.35)"/>
+        <text x="324" y="194" fill="#ffc4d8" font-family="Space Mono, monospace" font-size="11.5">MVVM ViewModel</text>
+        <text x="324" y="218" fill="#fff6f0" font-family="Syne, sans-serif" font-size="15.5" font-weight="700">Previous Max Resolver</text>
+        <rect x="304" y="252" width="292" height="66" rx="12" fill="#1f1129" stroke="rgba(195, 166, 255,0.35)"/>
+        <text x="324" y="278" fill="#c3a6ff" font-family="Space Mono, monospace" font-size="11.5">SwiftData Store</text>
+        <text x="324" y="302" fill="#fff6f0" font-family="Syne, sans-serif" font-size="15.5" font-weight="700">Local-First Persistence</text>
       </svg>
     `;
   }
@@ -47,41 +47,41 @@ function renderProjectSvg(project) {
   if (project.id === 'ordering-system') {
     return `
       <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="UTB.Minute .NET 10 and Blazor WASM distributed system diagram">
-        <rect width="640" height="400" fill="#090A0F"/>
-        <rect x="36" y="50" width="568" height="300" rx="18" fill="#0E1017" stroke="rgba(255,255,255,0.09)"/>
-        <text x="64" y="88" fill="#4EE0FF" font-family="Space Mono, monospace" font-size="11.5">.NET ASPIRE ORCHESTRATION TOPOLOGY</text>
-        <rect x="64" y="114" width="154" height="86" rx="12" fill="#161926" stroke="rgba(207,189,255,0.3)"/>
-        <text x="78" y="148" fill="#FFFFFF" font-family="Syne, sans-serif" font-size="15" font-weight="700">Blazor WASM</text>
-        <text x="78" y="172" fill="#A8B0CD" font-family="Space Mono, monospace" font-size="10.5">SSE Client Stream</text>
+        <rect width="640" height="400" fill="#170c20"/>
+        <rect x="36" y="50" width="568" height="300" rx="18" fill="#1f1129" stroke="rgba(255,255,255,0.09)"/>
+        <text x="64" y="88" fill="#c3a6ff" font-family="Space Mono, monospace" font-size="11.5">.NET ASPIRE ORCHESTRATION TOPOLOGY</text>
+        <rect x="64" y="114" width="154" height="86" rx="12" fill="#2d1839" stroke="rgba(255, 196, 216,0.3)"/>
+        <text x="78" y="148" fill="#fff6f0" font-family="Syne, sans-serif" font-size="15" font-weight="700">Blazor WASM</text>
+        <text x="78" y="172" fill="#d2adc8" font-family="Space Mono, monospace" font-size="10.5">SSE Client Stream</text>
 
-        <rect x="243" y="114" width="154" height="86" rx="12" fill="#161926" stroke="rgba(138,92,255,0.5)"/>
-        <text x="257" y="148" fill="#FFFFFF" font-family="Syne, sans-serif" font-size="15" font-weight="700">.NET 10 API</text>
-        <text x="257" y="172" fill="#CFBDFF" font-family="Space Mono, monospace" font-size="10.5">Threading.Channels</text>
+        <rect x="243" y="114" width="154" height="86" rx="12" fill="#2d1839" stroke="rgba(255, 111, 168,0.5)"/>
+        <text x="257" y="148" fill="#fff6f0" font-family="Syne, sans-serif" font-size="15" font-weight="700">.NET 10 API</text>
+        <text x="257" y="172" fill="#ffc4d8" font-family="Space Mono, monospace" font-size="10.5">Threading.Channels</text>
 
-        <rect x="422" y="114" width="154" height="86" rx="12" fill="#161926" stroke="rgba(78,224,255,0.4)"/>
-        <text x="436" y="148" fill="#FFFFFF" font-family="Syne, sans-serif" font-size="15" font-weight="700">PostgreSQL</text>
-        <text x="436" y="172" fill="#4EE0FF" font-family="Space Mono, monospace" font-size="10.5">EF Core Locking</text>
+        <rect x="422" y="114" width="154" height="86" rx="12" fill="#2d1839" stroke="rgba(195, 166, 255,0.4)"/>
+        <text x="436" y="148" fill="#fff6f0" font-family="Syne, sans-serif" font-size="15" font-weight="700">PostgreSQL</text>
+        <text x="436" y="172" fill="#c3a6ff" font-family="Space Mono, monospace" font-size="10.5">EF Core Locking</text>
 
-        <path d="M218 157 H243 M397 157 H422" stroke="#8A5CFF" stroke-width="2"/>
+        <path d="M218 157 H243 M397 157 H422" stroke="#ff6fa8" stroke-width="2"/>
 
-        <rect x="64" y="230" width="512" height="86" rx="12" fill="#090A0F" stroke="rgba(255,255,255,0.08)"/>
-        <text x="86" y="262" fill="#A8B0CD" font-family="Space Mono, monospace" font-size="11.5">KEYCLOAK SSO · CONCURRENCY-SAFE ORDER PIPELINE</text>
-        <text x="86" y="290" fill="#FFFFFF" font-family="DM Sans, sans-serif" font-size="14.5">Real-time university canteen state broadcast with zero oversell</text>
+        <rect x="64" y="230" width="512" height="86" rx="12" fill="#170c20" stroke="rgba(255,255,255,0.08)"/>
+        <text x="86" y="262" fill="#d2adc8" font-family="Space Mono, monospace" font-size="11.5">KEYCLOAK SSO · CONCURRENCY-SAFE ORDER PIPELINE</text>
+        <text x="86" y="290" fill="#fff6f0" font-family="DM Sans, sans-serif" font-size="14.5">Real-time university canteen state broadcast with zero oversell</text>
       </svg>
     `;
   }
 
   return `
     <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="F1DataCompare Formula 1 telemetry comparison chart">
-      <rect width="640" height="400" fill="#090A0F"/>
-      <rect x="36" y="48" width="568" height="304" rx="18" fill="#0E1017" stroke="rgba(255,255,255,0.09)"/>
-      <text x="68" y="86" fill="#4EE0FF" font-family="Space Mono, monospace" font-size="12">TELEMETRY TRACE · SPEED &amp; THROTTLE DELTA</text>
-      <path d="M68 260 L138 165 L210 190 L285 118 L360 154 L435 104 L515 170 L570 132" fill="none" stroke="#4EE0FF" stroke-width="3"/>
-      <path d="M68 274 L138 182 L210 202 L285 136 L360 164 L435 124 L515 184 L570 148" fill="none" stroke="#8A5CFF" stroke-width="2.5" stroke-dasharray="6 5"/>
+      <rect width="640" height="400" fill="#170c20"/>
+      <rect x="36" y="48" width="568" height="304" rx="18" fill="#1f1129" stroke="rgba(255,255,255,0.09)"/>
+      <text x="68" y="86" fill="#c3a6ff" font-family="Space Mono, monospace" font-size="12">TELEMETRY TRACE · SPEED &amp; THROTTLE DELTA</text>
+      <path d="M68 260 L138 165 L210 190 L285 118 L360 154 L435 104 L515 170 L570 132" fill="none" stroke="#c3a6ff" stroke-width="3"/>
+      <path d="M68 274 L138 182 L210 202 L285 136 L360 164 L435 124 L515 184 L570 148" fill="none" stroke="#ff6fa8" stroke-width="2.5" stroke-dasharray="6 5"/>
       <line x1="68" y1="292" x2="570" y2="292" stroke="rgba(255,255,255,0.12)"/>
-      <text x="68" y="324" fill="#A8B0CD" font-family="Space Mono, monospace" font-size="12">Sector 1</text>
-      <text x="290" y="324" fill="#A8B0CD" font-family="Space Mono, monospace" font-size="12">Sector 2</text>
-      <text x="510" y="324" fill="#A8B0CD" font-family="Space Mono, monospace" font-size="12">Sector 3</text>
+      <text x="68" y="324" fill="#d2adc8" font-family="Space Mono, monospace" font-size="12">Sector 1</text>
+      <text x="290" y="324" fill="#d2adc8" font-family="Space Mono, monospace" font-size="12">Sector 2</text>
+      <text x="510" y="324" fill="#d2adc8" font-family="Space Mono, monospace" font-size="12">Sector 3</text>
     </svg>
   `;
 }

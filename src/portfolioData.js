@@ -124,7 +124,7 @@ export const TELEMETRY_MODES = [
     metricLabel: 'Architecture',
     metricValue: 'MVVM + SwiftData',
     caption: 'Deterministic previous-set recall with zero network latency on the gym floor.',
-    hue: '#8A5CFF',
+    hue: '#ff6fa8',
   },
   {
     id: 'distributed',
@@ -133,7 +133,7 @@ export const TELEMETRY_MODES = [
     metricLabel: 'Transport',
     metricValue: 'SSE Channels + EF Core',
     caption: 'Concurrency-safe canteen ordering orchestrated via .NET Aspire and PostgreSQL.',
-    hue: '#4D38F5',
+    hue: '#ffa27a',
   },
   {
     id: 'telemetry',
@@ -142,6 +142,6 @@ export const TELEMETRY_MODES = [
     metricLabel: 'Pipeline',
     metricValue: 'Multi-Driver Delta',
     caption: 'Normalized race telemetry comparing braking zones, speed traps, and stint pace.',
-    hue: '#4EE0FF',
+    hue: '#c3a6ff',
   },
 ];

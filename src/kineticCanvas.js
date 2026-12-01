@@ -43,12 +43,12 @@ export function createKineticCanvas(canvas, onStateChange) {
 
   function getPalette() {
     if (mode === 'distributed') {
-      return { primary: '#4D38F5', secondary: '#8A5CFF', accent: '#4EE0FF' };
+      return { primary: '#ffa27a', secondary: '#ff6fa8', accent: '#c3a6ff' };
     }
     if (mode === 'telemetry') {
-      return { primary: '#4EE0FF', secondary: '#8A5CFF', accent: '#FFFFFF' };
+      return { primary: '#c3a6ff', secondary: '#ff6fa8', accent: '#fff6f0' };
     }
-    return { primary: '#8A5CFF', secondary: '#4EE0FF', accent: '#CFBDFF' };
+    return { primary: '#ff6fa8', secondary: '#c3a6ff', accent: '#ffc4d8' };
   }
 
   function drawFrame() {
@@ -61,9 +61,9 @@ export function createKineticCanvas(canvas, onStateChange) {
     const cx = pointer.active ? pointer.x * width : width * 0.58;
     const cy = pointer.active ? pointer.y * height : height * 0.44;
     const glow = ctx.createRadialGradient(cx, cy, 10, cx, cy, Math.max(width, height) * 0.65);
-    glow.addColorStop(0, 'rgba(138, 92, 255, 0.22)');
-    glow.addColorStop(0.45, 'rgba(77, 56, 245, 0.08)');
-    glow.addColorStop(1, 'rgba(9, 10, 15, 0)');
+    glow.addColorStop(0, 'rgba(255, 111, 168, 0.22)');
+    glow.addColorStop(0.45, 'rgba(255, 162, 122, 0.08)');
+    glow.addColorStop(1, 'rgba(23, 12, 32, 0)');
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, width, height);
 
@@ -121,7 +121,7 @@ export function createKineticCanvas(canvas, onStateChange) {
     });
 
     // Connect nearby nodes in distributed/iOS views
-    ctx.strokeStyle = 'rgba(207, 189, 255, 0.12)';
+    ctx.strokeStyle = 'rgba(255, 196, 216, 0.12)';
     ctx.lineWidth = 1;
     for (let i = 0; i < computed.length; i++) {
       for (let j = i + 1; j < computed.length; j++) {
@@ -144,7 +144,7 @@ export function createKineticCanvas(canvas, onStateChange) {
       const near = distToPointer < 90;
       ctx.beginPath();
       ctx.arc(pt.x, pt.y, near ? pt.radius + 1.5 : pt.radius, 0, Math.PI * 2);
-      ctx.fillStyle = near ? palette.accent : 'rgba(227, 225, 233, 0.55)';
+      ctx.fillStyle = near ? palette.accent : 'rgba(245, 225, 232, 0.55)';
       ctx.fill();
     }
   }

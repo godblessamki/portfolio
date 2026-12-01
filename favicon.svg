@@ -2,33 +2,33 @@
   <defs>
     <!-- Background Gradient -->
     <linearGradient id="sk-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#141622"/>
-      <stop offset="100%" stop-color="#08090E"/>
+      <stop offset="0%" stop-color="#2d1839"/>
+      <stop offset="100%" stop-color="#140a1c"/>
     </linearGradient>
 
     <!-- S Gradient: Soft Lavender to Electric Violet -->
     <linearGradient id="sk-s-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#CFBDFF"/>
-      <stop offset="100%" stop-color="#8A5CFF"/>
+      <stop offset="0%" stop-color="#ffc4d8"/>
+      <stop offset="100%" stop-color="#ff6fa8"/>
     </linearGradient>
 
     <!-- K Gradient: Cyan to Electric Violet -->
     <linearGradient id="sk-k-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#4EE0FF"/>
-      <stop offset="100%" stop-color="#8A5CFF"/>
+      <stop offset="0%" stop-color="#c3a6ff"/>
+      <stop offset="100%" stop-color="#ff6fa8"/>
     </linearGradient>
 
     <!-- Ambient Core Glow -->
     <radialGradient id="sk-glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#8A5CFF" stop-opacity="0.32"/>
-      <stop offset="70%" stop-color="#4D38F5" stop-opacity="0.1"/>
-      <stop offset="100%" stop-color="#090A0F" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#ff6fa8" stop-opacity="0.32"/>
+      <stop offset="70%" stop-color="#ffa27a" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#170c20" stop-opacity="0"/>
     </radialGradient>
   </defs>
 
   <!-- Container Base -->
   <rect width="32" height="32" rx="7.5" fill="url(#sk-bg)"/>
-  <rect x="0.5" y="0.5" width="31" height="31" rx="7" fill="none" stroke="rgba(207, 189, 255, 0.22)" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="31" height="31" rx="7" fill="none" stroke="rgba(255, 196, 216, 0.22)" stroke-width="1"/>
   
   <!-- Subtle Kinetic Glow -->
   <circle cx="16" cy="16" r="11" fill="url(#sk-glow)"/>
@@ -47,7 +47,7 @@
   <path
     d="M 18 8.5 V 23.5"
     fill="none"
-    stroke="#CFBDFF"
+    stroke="#ffc4d8"
     stroke-width="2.6"
     stroke-linecap="round"
   />
