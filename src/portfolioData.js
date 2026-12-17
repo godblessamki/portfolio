@@ -1,147 +1,116 @@
-export const PORTFOLIO_OWNER = {
-  name: 'Samuel Kouřil',
-  handle: 'samuel@portfolio',
-  initials: 'SK',
-  role: 'Software Engineer',
-  tagline: 'Turning coffee into code',
-  location: 'Zlín, Czech Republic',
-  university: 'Tomas Bata University in Zlín (UTB)',
-  upcoming: "Incoming Intern · St. Mary's University, San Antonio, TX",
-  email: 'samuel.kouril@email.cz',
-  githubUrl: 'https://github.com/godblessamki',
-  githubHandle: 'github.com/godblessamki',
-  instagramUrl: 'https://www.instagram.com/godblessamki/',
-  instagramHandle: 'instagram.com/godblessamki',
-};
+/**
+ * Portfolio content. Source of truth: github.com/godblessamki/godblessamki (README.md).
+ * Every project uses the same fields, so a new one only needs a new entry here
+ * and a matching illustration in projectArt.js.
+ */
+
+export const PROJECT_CATEGORIES = [
+  { id: 'all', label: 'All' },
+  { id: 'backend', label: 'Backend' },
+  { id: 'mobile', label: 'Mobile' },
+  { id: 'ml', label: 'Machine learning' },
+];
 
 export const PROJECTS = [
   {
-    id: 'workout-tracker',
-    index: '01',
-    title: 'IronTrack',
-    repoName: 'Workout-Tracker',
-    date: 'Apr 2026',
-    category: 'ios',
-    categoryLabel: 'iOS & Mobile',
+    id: 'ordering-system',
+    title: 'OrderingSystemMenza',
+    category: 'backend',
+    year: '2026',
+    context: 'Team semester project at UTB',
     summary:
-      'Native iOS workout tracker built with SwiftUI and SwiftData. Create custom routines and exercises, and automatically surface your previous max weight and reps during active sessions.',
-    architecture:
-      'Built around a strict MVVM separation with local-first SwiftData persistence. Designed for zero-latency gym floor interactions with deterministic previous-set lookups, eliminating cloud dependency during workouts.',
+      'Clean-architecture backend for a university canteen ordering system, orchestrated with .NET Aspire.',
     highlights: [
-      'Automatic last-session max weight & rep recall inside active sets',
-      'Local-first SwiftData schema with custom routine & exercise builders',
-      '11 GitHub stars from the iOS developer community',
+      'Minimal API endpoints for meals, daily menus and orders',
+      'Strict DTO isolation: database entities never leave the API',
+      'Integration tests and one-command startup through .NET Aspire',
+    ],
+    tech: ['.NET 10', 'Minimal APIs', 'EF Core', 'PostgreSQL', 'Docker'],
+    url: 'https://github.com/godblessamki/OrderingSystemMenza',
+  },
+  {
+    id: 'irontrack',
+    title: 'IronTrack',
+    category: 'mobile',
+    year: '2026',
+    context: 'Personal project',
+    summary:
+      'Fast, local-first iOS workout tracker that shows what you lifted last time while you log the next set.',
+    highlights: [
+      'Best weight and reps from the previous session appear during each exercise',
+      'Custom routine builder with ordered exercises, in kg or lbs',
+      'All data stays on the device with SwiftData, so it works offline',
     ],
     tech: ['Swift', 'SwiftUI', 'SwiftData', 'MVVM', 'iOS'],
-    starsLabel: '11 GitHub Stars',
     url: 'https://github.com/godblessamki/Workout-Tracker',
-    accent: 'violet',
   },
   {
-    id: 'ordering-system',
-    index: '02',
-    title: 'UTB.Minute',
-    repoName: 'OrderingSystemMenza',
-    date: 'Feb 2026',
-    category: 'fullstack',
-    categoryLabel: 'Full-Stack Systems',
+    id: 'skyscan',
+    title: 'SkyScan',
+    category: 'mobile',
+    year: '2026',
+    context: 'Personal project',
     summary:
-      'Full-stack university canteen ordering system powered by .NET 10 Minimal APIs, Blazor WebAssembly, Keycloak auth, real-time SSE streams, and PostgreSQL.',
-    architecture:
-      'Orchestrated with .NET Aspire across distributed services. Uses System.Threading.Channels to broadcast concurrency-safe order state transitions over Server-Sent Events while EF Core + PostgreSQL enforce transactional inventory locks.',
+      'Real-time tracker for the aircraft above you, with interactive desktop and Home Screen widgets for macOS and iOS.',
     highlights: [
-      '.NET 10 Minimal APIs paired with Blazor WebAssembly client',
-      'Real-time SSE order updates backed by System.Threading.Channels',
-      'Concurrency-safe ordering via EF Core + PostgreSQL & Keycloak SSO',
+      'Works out which planes are overhead from elevation angle and ground distance',
+      'Widgets refresh in place with a scan button, without opening the app',
+      'Radar and flight list views fed by the OpenSky Network API',
     ],
-    tech: ['C#', '.NET 10', 'Blazor WASM', 'PostgreSQL', 'Keycloak', '.NET Aspire'],
-    starsLabel: 'University Production System',
-    url: 'https://github.com/Mofrus/OrderingSystemMenza',
-    accent: 'indigo',
+    tech: ['Swift', 'WidgetKit', 'APIs', 'macOS', 'iOS'],
+    url: 'https://github.com/godblessamki/SkyScan',
   },
   {
-    id: 'f1-data',
-    index: '03',
-    title: 'F1DataCompare',
-    repoName: 'F1DataCompare',
-    date: 'Apr 2025',
-    category: 'data',
-    categoryLabel: 'Data & Telemetry',
+    id: 'air-drawing',
+    title: 'Air Drawing & Gesture Recognition',
+    category: 'ml',
+    year: '2026',
+    context: 'Personal project',
     summary:
-      'Formula 1 telemetry and race data comparison tool. Analyze and visualize lap-by-lap performance metrics across drivers, sessions, and seasons using real F1 data.',
-    architecture:
-      'Structured Python ingestion and normalization pipeline extracting speed traces, throttle/brake deltas, and stint pace from live Formula 1 APIs for side-by-side driver telemetry comparisons.',
+      'Webcam app for drawing in the air with your index finger, plus a full pipeline for recognizing custom hand signs.',
     highlights: [
-      'Multi-driver speed, gear, and sector delta comparison',
-      'Session & season historical performance normalization',
-      'Modular Python data pipeline built for reproducible race analysis',
+      'Real-time hand tracking with MediaPipe and strokes that fade out',
+      'Scripts to collect labelled gestures and train a Random Forest classifier',
+      'Switches between drawing and live recognition with one key',
     ],
-    tech: ['Python', 'Data Analysis', 'F1 API'],
-    starsLabel: 'Open-Source Telemetry',
-    url: 'https://github.com/godblessamki/F1DataCompare',
-    accent: 'cyan',
+    tech: ['Python', 'MediaPipe', 'OpenCV', 'Scikit-Learn', 'ML'],
+    url: 'https://github.com/godblessamki/Hand-Sign-Recognition-Tool',
   },
 ];
 
-export const SKILL_CATEGORIES = [
+export const SKILLS = [
   {
-    id: 'languages',
-    label: 'Languages',
-    summary: 'Strongly typed systems, scripting, and relational querying.',
-    items: ['Python', 'Swift', 'C#', 'TypeScript', 'SQL'],
+    label: 'Backend & cloud',
+    items: ['C#', '.NET 10', 'ASP.NET Core', 'EF Core', '.NET Aspire'],
   },
   {
-    id: 'mobile',
-    label: 'Mobile',
-    summary: 'Local-first native Apple interfaces and cross-platform builds.',
-    items: ['SwiftUI', 'SwiftData', 'React Native'],
+    label: 'Mobile & client',
+    items: ['Swift', 'SwiftUI', 'SwiftData', 'WidgetKit'],
   },
   {
-    id: 'backend',
-    label: 'Backend',
-    summary: 'Distributed service orchestration, APIs, and transactional storage.',
-    items: ['.NET Aspire', 'Python', 'PostgreSQL'],
+    label: 'Databases & DevOps',
+    items: ['PostgreSQL', 'Docker', 'Linux', 'Git'],
   },
   {
-    id: 'frontend',
-    label: 'Frontend',
-    summary: 'Semantic web architecture, responsive styling, and modern UI.',
-    items: ['HTML', 'CSS', 'JavaScript', 'React'],
-  },
-  {
-    id: 'tools',
-    label: 'Tools & Interests',
-    summary: 'Daily engineering environment and deep-dive curiosity areas.',
-    items: ['Git', 'Xcode', 'VS Code', 'iOS dev', 'Cryptography', 'F1 data'],
+    label: 'ML & other languages',
+    items: ['Python', 'Scikit-Learn', 'C', 'SQL'],
   },
 ];
 
-export const TELEMETRY_MODES = [
+export const EDUCATION = [
   {
-    id: 'ios',
-    label: 'iOS · SwiftUI',
-    title: 'IronTrack Local-First Engine',
-    metricLabel: 'Architecture',
-    metricValue: 'MVVM + SwiftData',
-    caption: 'Deterministic previous-set recall with zero network latency on the gym floor.',
-    hue: '#ff6fa8',
+    school: 'Tomas Bata University in Zlín',
+    programme: 'Bachelor of Science in Software Engineering',
+    note: 'Ongoing',
   },
   {
-    id: 'distributed',
-    label: 'Systems · .NET 10',
-    title: 'UTB.Minute Event Pipeline',
-    metricLabel: 'Transport',
-    metricValue: 'SSE Channels + EF Core',
-    caption: 'Concurrency-safe canteen ordering orchestrated via .NET Aspire and PostgreSQL.',
-    hue: '#ffa27a',
+    school: "St. Mary's University, Texas",
+    programme: 'Cybersecurity, Machine Learning & AI, Software Engineering',
+    note: 'International coursework',
   },
   {
-    id: 'telemetry',
-    label: 'Data · F1 Python',
-    title: 'F1DataCompare Trace Solver',
-    metricLabel: 'Pipeline',
-    metricValue: 'Multi-Driver Delta',
-    caption: 'Normalized race telemetry comparing braking zones, speed traps, and stint pace.',
-    hue: '#c3a6ff',
+    school: 'Střední škola Kostka',
+    programme: 'Information Technology & Systems',
+    note: 'Secondary school',
   },
 ];

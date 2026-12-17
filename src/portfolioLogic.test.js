@@ -1,44 +1,44 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {
-  filterProjects,
-  getVisibleSkillCategories,
-  formatUptime,
-} from './portfolioLogic.js';
-import { PROJECTS, SKILL_CATEGORIES } from './portfolioData.js';
+import { filterProjects, getEndProgress, getNightProgress } from './portfolioLogic.js';
+import { PROJECTS, PROJECT_CATEGORIES } from './portfolioData.js';
+import { PROJECT_ART } from './projectArt.js';
 
-test('filterProjects returns all projects when category is "all"', () => {
-  const result = filterProjects(PROJECTS, 'all');
-  assert.equal(result.length, 3);
+test('filterProjects returns every project for "all"', () => {
+  assert.equal(filterProjects(PROJECTS, 'all').length, PROJECTS.length);
 });
 
-test('filterProjects filters accurately by category', () => {
-  const ios = filterProjects(PROJECTS, 'ios');
-  assert.equal(ios.length, 1);
-  assert.equal(ios[0].title, 'IronTrack');
-
-  const fullstack = filterProjects(PROJECTS, 'fullstack');
-  assert.equal(fullstack.length, 1);
-  assert.equal(fullstack[0].title, 'UTB.Minute');
-
-  const data = filterProjects(PROJECTS, 'data');
-  assert.equal(data.length, 1);
-  assert.equal(data[0].title, 'F1DataCompare');
-
-  const empty = filterProjects(PROJECTS, 'nonexistent');
-  assert.equal(empty.length, 0);
+test('filterProjects filters by category', () => {
+  const titles = (category) => filterProjects(PROJECTS, category).map((p) => p.title);
+  assert.deepEqual(titles('backend'), ['OrderingSystemMenza']);
+  assert.deepEqual(titles('mobile'), ['IronTrack', 'SkyScan']);
+  assert.deepEqual(titles('ml'), ['Air Drawing & Gesture Recognition']);
+  assert.deepEqual(titles('nonexistent'), []);
 });
 
-test('getVisibleSkillCategories resolves specific category or all', () => {
-  assert.equal(getVisibleSkillCategories(SKILL_CATEGORIES, 'all').length, SKILL_CATEGORIES.length);
-  const backend = getVisibleSkillCategories(SKILL_CATEGORIES, 'backend');
-  assert.equal(backend.length, 1);
-  assert.equal(backend[0].id, 'backend');
+test('every project has the same fields, a known category and an illustration', () => {
+  const shape = Object.keys(PROJECTS[0]);
+  const categories = PROJECT_CATEGORIES.map((c) => c.id);
+  for (const project of PROJECTS) {
+    assert.deepEqual(Object.keys(project), shape, project.id);
+    assert.ok(categories.includes(project.category), project.id);
+    assert.ok(PROJECT_ART[project.id], project.id);
+    assert.equal(project.highlights.length, 3, project.id);
+    assert.match(project.url, /^https:\/\/github\.com\/godblessamki\//);
+  }
 });
 
-test('formatUptime formats seconds cleanly with leading zeros', () => {
-  assert.equal(formatUptime(0), '00:00:00');
-  assert.equal(formatUptime(65), '00:01:05');
-  assert.equal(formatUptime(3661), '01:01:01');
-  assert.equal(formatUptime(-5), '00:00:00');
+test('getNightProgress runs from dusk to night and stays in range', () => {
+  assert.equal(getNightProgress(0, 900), 0);
+  assert.equal(getNightProgress(-50, 900), 0);
+  assert.equal(getNightProgress(270, 900), 0.5);
+  assert.equal(getNightProgress(5000, 900), 1);
+  assert.equal(getNightProgress(100, 0), 0);
+});
+
+test('getEndProgress only starts near the bottom of the page', () => {
+  assert.equal(getEndProgress(2000, 900), 0);
+  assert.equal(getEndProgress(270, 900), 0.5);
+  assert.equal(getEndProgress(0, 900), 1);
+  assert.equal(getEndProgress(-5, 900), 1);
 });

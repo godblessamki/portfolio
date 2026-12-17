@@ -1,9 +1,7 @@
-/**
- * Pure portfolio logic decoupled from DOM manipulation for deterministic unit testing.
- */
+/** Pure logic, kept away from the DOM so it can be unit tested. */
 
 /**
- * Filter projects by category key ('all', 'ios', 'fullstack', 'data').
+ * Filter projects by category id. 'all' (or nothing) returns every project.
  * @param {Array<{category: string}>} projects
  * @param {string} category
  */
@@ -13,26 +11,26 @@ export function filterProjects(projects, category) {
   return projects.filter((project) => project.category === category);
 }
 
+const ease = (t) => {
+  const x = Math.min(1, Math.max(0, t));
+  return x * x * (3 - 2 * x);
+};
+
 /**
- * Resolve the active skill categories to render given a filter key.
- * @param {Array<{id: string}>} categories
- * @param {string} activeId
+ * How far the sun has set, from 0 (dusk) to 1 (night), eased at both ends.
+ * Night is reached after scrolling 60% of one screen.
+ * @param {number} scrollY
+ * @param {number} viewportHeight
  */
-export function getVisibleSkillCategories(categories, activeId) {
-  if (!Array.isArray(categories)) return [];
-  if (!activeId || activeId === 'all') return categories;
-  const matched = categories.filter((cat) => cat.id === activeId);
-  return matched.length > 0 ? matched : categories;
+export function getNightProgress(scrollY, viewportHeight) {
+  return viewportHeight > 0 ? ease(scrollY / (viewportHeight * 0.6)) : 0;
 }
 
 /**
- * Format elapsed session seconds as tabular HH:MM:SS.
- * @param {number} totalSeconds
+ * How close the page is to its end, from 0 to 1 over the last 60% of a screen.
+ * @param {number} remaining pixels left to scroll
+ * @param {number} viewportHeight
  */
-export function formatUptime(totalSeconds) {
-  const safeSeconds = Math.max(0, Math.floor(Number.isFinite(totalSeconds) ? totalSeconds : 0));
-  const hours = String(Math.floor(safeSeconds / 3600)).padStart(2, '0');
-  const minutes = String(Math.floor((safeSeconds % 3600) / 60)).padStart(2, '0');
-  const seconds = String(safeSeconds % 60).padStart(2, '0');
-  return `${hours}:${minutes}:${seconds}`;
+export function getEndProgress(remaining, viewportHeight) {
+  return viewportHeight > 0 ? ease(1 - remaining / (viewportHeight * 0.6)) : 0;
 }

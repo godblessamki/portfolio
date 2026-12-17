@@ -1,7 +1,7 @@
 {
   "name": "samuel-kouril-portfolio",
   "version": "1.0.0",
-  "description": "Kinetic software engineering portfolio of Samuel Kouřil — full-stack systems, native iOS apps, and F1 telemetry.",
+  "description": "Portfolio of Samuel Kouřil, software engineering student building .NET backends and native iOS apps.",
   "private": true,
   "type": "module",
   "scripts": {
